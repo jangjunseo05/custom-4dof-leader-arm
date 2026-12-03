@@ -17,7 +17,7 @@ SG90 마이크로 서보를 개조해 만든 저비용 4자유도 마스터("리
 - **관절별 ADC 캘리브레이션** — `teleop.py --calibrate`는 각 관절을 손으로 끝에서 끝까지 움직이는 동안 ADC 원시값의 최솟값·최댓값을 추적해, ADC 원시값을 라디안 단위 관절 각도로 선형 변환하는 데 쓰는 `adc_min`/`adc_max` 값을 만듭니다(`teleop.py`의 `CALIBRATION` 딕셔너리).
 - **Real-to-sim 텔레오퍼레이션** — `teleop.py`가 실시간 ADC 값을 받아 캘리브레이션 표로 관절 각도로 바꾸고, 포텐셔미터 잡음을 줄이기 위해 지수 평활(`SMOOTHING_ALPHA = 0.3`)을 적용한 뒤, `scene.xml`에서 불러온 MuJoCo 모델의 `qpos`에 바로 써 넣어 `mujoco.viewer`에서 디지털 트윈을 실시간으로 렌더링합니다.
 - **ROS 2 시각화 패키지(`ros_arm`)** — `URDF` 기반 로봇 description(`urdf/ros_arm.urdf`)과, `joint_state_publisher_gui` 대신 `sensor_msgs/JointState`를 발행하는 자체 Tkinter 관절 각도 GUI(`ros_arm/joint_gui.py`)로 구성되며, `launch/display.launch.py`로 `robot_state_publisher`, RViz2와 함께 실행됩니다.
-- **LeRobot 데이터셋 파이프라인 골격(`lerobot-project/`)** — 앞으로 만들 LeRobot 형식 데이터셋 녹화 파이프라인(ROS 토픽 → 원시 데이터 → 에피소드 → 내보내기)을 위한 디렉터리 구조와 소스 스텁(`config_loader`, `data_loader`, `synchronizer`, `episode_builder`, `exporter`, `validator`, `stats`)입니다. 이 부분은 초기 골격 단계로, `raw_data/`, `datasets/`, `notebooks/`, `preprocess/`, `rosbag/` 폴더는 현재 비어 있습니다.
+- **LeRobot 데이터셋 파이프라인 골격(`lerobot-project/`)** — 앞으로 만들 LeRobot 형식 데이터셋 녹화 파이프라인(ROS 토픽 → 원시 데이터 → 에피소드 → 내보내기)을 위한 디렉터리 구조와 소스 스텁(`config_loader`, `data_loader`, `synchronizer`, `episode_builder`, `exporter`, `validator`, `stats`)입니다. 이 부분은 초기 골격 단계로, `raw_data/`, `datasets/`, `notebooks/`, `preprocess/`, `rosbag/` 폴더는 아직 비어 있어 저장소에는 올라가 있지 않습니다(구조는 `lerobot-project/folder_structure.md`).
 
 ## 사용법
 
